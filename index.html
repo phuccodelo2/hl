@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Halloween Surprise 🎃</title>
+  <link rel="icon" href="https://files.catbox.moe/netfsr.jpeg">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- decorative background shaders -->
+    <div id="shader"></div>
+
+    <!-- floating spooky layer (bats, pumpkins) -->
+    <div id="spookyLayer" aria-hidden="true"></div>
+
+    <!-- floating sweet layer (hearts/confetti) -->
+    <div id="sweetLayer" aria-hidden="true"></div>
+
+    <main class="center">
+      <header class="top">
+        <h1 class="title">Halloween Surprise </h1>
+        <p class="subtitle">Một chút ma mị — nhưng bí mật là dành cho em </p>
+      </header>
+
+      <section class="card" id="card">
+        <div class="spooky-intro" id="spookyIntro">
+          <div class="pumpkin">🎃</div>
+          <h2>Trick or Treat?</h2>
+          <p class="small">Ấn nút để xem điều bất ngờ — dám không? </p>
+        </div>
+
+        <div class="actions">
+          <button id="openBtn" class="btn btn-open">Mở bất ngờ</button>
+          <button id="scareBtn" class="btn btn-scare">Lẹt đẹt cho vui (scare)</button>
+        </div>
+      </section>
+
+      <!-- result: message + image + letter -->
+      <section id="result" class="result hidden" aria-live="polite">
+        <div class="result-inner">
+          <div class="surprise-img">
+            <img id="surpriseImg" src="https://files.catbox.moe/47cm8u.jpeg" alt="surprise" />
+          </div>
+          <h2 id="surpriseTitle">Bất ngờ dành cho em </h2>
+          <div class="letter" id="letter">
+            <h3>Gửi em yêu</h3>
+            <div class="letter-body" id="letterBody">
+              <!-- long message with scroll for mobile -->
+              <p>Chúc mừng Halloween — nhưng điều anh muốn hơn là khiến em cười. Em là điều quý giá nhất trong đời anh. Anh gửi em những lời này, xin em giữ lấy và luôn nhớ rằng anh luôn ở đây, thương em, che chở em và làm em hạnh phúc.</p>
+              <p>Mong em đêm này có nhiều kẹo và nhiều cười; nếu em thấy sợ, hãy nhớ anh luôn làm ánh sáng cho em.</p>
+              <p>Yêu em, rất nhiều. — <strong>Anh</strong></p>
+            </div>
+            <div class="letter-actions">
+              <button id="moreBtn" class="btn small">Xem tiếp</button>
+              <button id="closeLetter" class="btn small secondary">Đóng</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer class="foot">
+        <small>phuc script.js</small>
+      </footer>
+    </main>
+  </div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>

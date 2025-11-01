@@ -1,0 +1,96 @@
+:root{
+  --bg1: #100617;
+  --bg2: #2d0826;
+  --accent: #ff5fa8; /* pink highlight */
+  --pumpkin: #ff9f3c;
+  --glass: rgba(255,255,255,0.06);
+  --card-bg: rgba(255,255,255,0.03);
+  --text: #f7eefe;
+  --muted: #d9c8d9;
+  --maxw: 920px;
+}
+
+/* base */
+*{box-sizing:border-box}
+html,body,#app{height:100%}
+body{
+  margin:0;
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background: radial-gradient(circle at 10% 10%, rgba(255,95,160,0.06) 0%, rgba(0,0,0,0.55) 40%), linear-gradient(180deg,var(--bg1),var(--bg2));
+  color:var(--text);
+  overflow:hidden;
+}
+
+/* shader background */
+#shader{
+  position:fixed; inset:0; pointer-events:none; z-index:0;
+  background: radial-gradient(circle at 70% 20%, rgba(255,95,160,0.04), transparent 8%),
+              radial-gradient(circle at 20% 70%, rgba(255,255,255,0.02), transparent 12%);
+  mix-blend-mode: screen;
+}
+
+/* layers */
+#spookyLayer, #sweetLayer{position:fixed;inset:0;pointer-events:none;z-index:5}
+
+/* center layout */
+.center{position:relative;z-index:10;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px}
+.title{font-size:20px;margin:0 0 6px;font-weight:700;color:var(--accent);text-shadow:0 8px 20px rgba(255,95,160,0.12)}
+.subtitle{margin:0 0 18px;color:var(--muted)}
+
+/* card */
+.card{width:min(92%,var(--maxw));max-width:640px;border-radius:16px;padding:20px;background:var(--card-bg);box-shadow:0 12px 40px rgba(0,0,0,0.6);border:1px solid rgba(255,255,255,0.02);text-align:center}
+.spooky-intro{display:flex;flex-direction:column;align-items:center;gap:6px}
+.pumpkin{font-size:48px;filter:drop-shadow(0 12px 24px rgba(255,140,60,0.2))}
+.spooky-intro h2{font-size:22px;margin:0;color:#ffd4c9}
+.small{color:var(--muted);font-size:14px}
+
+/* buttons */
+.actions{margin-top:14px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn{padding:12px 18px;border-radius:12px;border:none;cursor:pointer;font-weight:700;background:linear-gradient(180deg,#ffb3d6,#ff5fa8);color:#111;box-shadow:0 8px 28px rgba(0,0,0,0.28);transition:transform .14s ease}
+.btn:active{transform:translateY(2px)}
+.btn-scare{background:linear-gradient(180deg,#fff1f5,#ffdbe6);color:#5a2130;border:1px solid rgba(255,80,140,0.12)}
+.btn-open{background: linear-gradient(90deg,#ffe3f2,#ff8ec4); color:#12010c}
+
+/* result */
+.result{width:min(94%,var(--maxw));max-width:840px;margin-top:18px;pointer-events:auto}
+.hidden{display:none}
+.result-inner{display:flex;flex-direction:column;align-items:center;gap:12px;padding:18px;border-radius:14px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));box-shadow:0 14px 40px rgba(0,0,0,0.55)}
+.surprise-img img{width:220px;height:220px;object-fit:cover;border-radius:14px;box-shadow:0 18px 56px rgba(255,95,160,0.12);border:6px solid rgba(255,255,255,0.02)}
+
+/* title & letter */
+#surpriseTitle{font-size:20px;color:var(--accent);margin:8px 0 0}
+.letter{width:100%;max-width:720px;border-radius:12px;padding:12px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border:1px solid rgba(255,255,255,0.02)}
+.letter h3{margin:0 0 8px;color:#ffdfe9}
+.letter-body{max-height:220px;overflow:auto;padding-right:8px;color:#f0e6ee;line-height:1.5}
+
+/* letter actions */
+.letter-actions{display:flex;gap:10px;justify-content:center;margin-top:10px}
+.btn.small{padding:8px 12px;border-radius:10px}
+.btn.secondary{background:#fff;color:#333}
+
+/* floating animation elements */
+.floating-bat, .floating-pumpkin, .confetti, .float-heart{position:absolute;pointer-events:none;will-change:transform,opacity;z-index:6}
+
+/* bats */
+@keyframes batFly {
+  0%{ transform: translateX(-20vw) translateY(0) rotate(0) scale(.9); opacity:0 }
+  20%{ opacity:1 }
+  100%{ transform: translateX(120vw) translateY(-12vh) rotate(10deg) scale(1); opacity:0 }
+}
+
+/* confetti */
+.confetti { width:10px;height:16px;border-radius:2px;mix-blend-mode:screen; }
+
+/* small hearts popping */
+@keyframes heartPop {
+  0%{ transform: translateY(6px) scale(.8); opacity:0 }
+  40%{ transform: translateY(0) scale(1.15); opacity:1 }
+  100%{ transform: translateY(-30px) scale(.9); opacity:0 }
+}
+
+/* responsive */
+@media (max-width:520px){
+  .pumpkin{font-size:40px}
+  .surprise-img img{width:170px;height:170px}
+  .letter-body{max-height:160px}
+}
